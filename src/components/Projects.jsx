@@ -30,7 +30,7 @@ function Modal({ p, onClose }) {
         <div className="flex flex-wrap gap-3 mt-7">
           {p.github && <a href={p.github} target="_blank" rel="noreferrer" className="btn-ghost text-white"><Icon n="github" /> GitHub repo</a>}
           {p.demo && <a href={p.demo} target="_blank" rel="noreferrer" className="btn-primary">Live demo</a>}
-          {!p.github && !p.demo && <p className="text-sm text-slate-500">Add github / demo links in portfolioData.js.</p>}
+          {!p.github && !p.demo && <p className="text-sm text-slate-500"></p>}
         </div>
       </motion.div>
     </motion.div>
