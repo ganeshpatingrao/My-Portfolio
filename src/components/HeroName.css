@@ -1,0 +1,16 @@
+.name-letter { position: relative; display: inline-block; }
+.name-fill { position: relative; }
+/* Letter bhovti rangit line: conic mask 0 -> 360 deg firto */
+.name-ring {
+  position: absolute; inset: -0.12em; padding: 0.12em; color: transparent; -webkit-text-stroke: 0.05em var(--c);
+  filter: drop-shadow(0 0 8px var(--c));
+  -webkit-mask-image: conic-gradient(#000 var(--turn), transparent 0); mask-image: conic-gradient(#000 var(--turn), transparent 0);
+}
+@property --turn { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes name-ring-0 { 0% { --turn: 0deg; opacity: 1; } 13.79% { --turn: 360deg; } 93% { --turn: 360deg; opacity: 1; } 100% { --turn: 360deg; opacity: 0; } }
+@keyframes name-ring-1 { 0% { --turn: 0deg; opacity: 1; } 13.79% { --turn: 0deg; } 27.59% { --turn: 360deg; } 93% { --turn: 360deg; opacity: 1; } 100% { --turn: 360deg; opacity: 0; } }
+@keyframes name-ring-2 { 0% { --turn: 0deg; opacity: 1; } 27.59% { --turn: 0deg; } 41.38% { --turn: 360deg; } 93% { --turn: 360deg; opacity: 1; } 100% { --turn: 360deg; opacity: 0; } }
+@keyframes name-ring-3 { 0% { --turn: 0deg; opacity: 1; } 41.38% { --turn: 0deg; } 55.17% { --turn: 360deg; } 93% { --turn: 360deg; opacity: 1; } 100% { --turn: 360deg; opacity: 0; } }
+@keyframes name-ring-4 { 0% { --turn: 0deg; opacity: 1; } 55.17% { --turn: 0deg; } 68.97% { --turn: 360deg; } 93% { --turn: 360deg; opacity: 1; } 100% { --turn: 360deg; opacity: 0; } }
+@keyframes name-ring-5 { 0% { --turn: 0deg; opacity: 1; } 68.97% { --turn: 0deg; } 82.76% { --turn: 360deg; } 93% { --turn: 360deg; opacity: 1; } 100% { --turn: 360deg; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .name-ring { --turn: 360deg; } }

@@ -64,7 +64,7 @@ export function Magnetic({ children, strength = 16, className = '' }) {
 
 // Heading unfolds like a box lid opening, once, when it scrolls into view.
 export const Section = ({ id, title, children }) => (
-  <section id={id} className="max-w-6xl mx-auto px-6 py-24 scroll-mt-12">
+  <section id={id} className="relative z-10 max-w-6xl mx-auto px-6 py-24 scroll-mt-12">
     <motion.div
       initial={{ opacity: 0, clipPath: 'inset(0% 48% 0% 48% round 18px)' }}
       whileInView={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 18px)' }}

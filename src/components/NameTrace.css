@@ -1,0 +1,17 @@
+.name-trace { display: block; width: 100%; height: auto; overflow: visible; }
+.name-trace text {
+  font: 700 130px 'Space Grotesk', system-ui, sans-serif;
+  fill: rgba(255,255,255,.07); stroke: var(--c); stroke-width: 3; stroke-linejoin: round;
+  stroke-dasharray: 900; stroke-dashoffset: 900;
+  filter: drop-shadow(0 0 7px var(--c));
+  animation: name-trace 8s linear var(--d) infinite both;
+}
+/* 8s cha cycle: 1s madhe ek letter purna, sagle zale ki punha G pasun */
+@keyframes name-trace {
+  0% { stroke-dashoffset: 900; opacity: 1; }
+  12.5% { stroke-dashoffset: 0; fill: rgba(255,255,255,.07); }
+  18% { fill: color-mix(in srgb, var(--c) 30%, transparent); }
+  86% { stroke-dashoffset: 0; opacity: 1; }
+  92%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .name-trace text { animation: none; stroke-dashoffset: 0; } }

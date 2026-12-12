@@ -1,0 +1,138 @@
+/* Photo sathi ujvya baajula jaaga */
+main > *:not(:first-child) { padding-right: clamp(250px, 25vw, 360px) !important; }
+
+.hero-only.is-hidden { opacity: 0; visibility: hidden; }
+
+.guide {
+  position: fixed; right: max(8px, 1.5vw); bottom: 0; z-index: 30;
+  width: clamp(230px, 23vw, 330px); height: min(88vh, 780px);
+  pointer-events: none; perspective: 1000px;
+  opacity: 0; visibility: hidden; transform: translateX(110%);
+  transition: opacity .2s, transform .45s cubic-bezier(.34,1.35,.64,1), visibility .2s;
+}
+.guide.is-on { opacity: 1; visibility: visible; transform: none; }
+
+.guide-tilt {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .35s ease-out;
+}
+.guide-pose {
+  position: absolute; left: 0; right: 0; bottom: 14px; height: 85%;
+  opacity: 0; transform-origin: bottom center;
+  transition: opacity .45s, transform .85s cubic-bezier(.22,1,.36,1);
+}
+.guide-pose img {
+  width: 100%; height: 100%; object-fit: contain; object-position: bottom center;
+  filter: drop-shadow(0 0 1px rgba(34,211,238,.7)) drop-shadow(0 18px 30px rgba(0,0,0,.55)) drop-shadow(-10px 0 28px rgba(139,92,246,.35));
+  transform-origin: bottom center; animation: guide-breathe 4.5s ease-in-out infinite;
+}
+/* Pratyek section chi vegali entry */
+.pose-about    { transform: rotateY(85deg); }
+.pose-skills   { transform: translateZ(-420px) scale(.8); }
+.pose-projects { transform: rotateY(-360deg) scale(.4); }
+.pose-contact  { transform: translateX(90px) rotateY(-50deg); }
+.guide-pose.is-active { opacity: 1; transform: none; }
+.pose-projects.is-active img { animation: guide-lean 3s ease-in-out infinite; }
+.pose-about.is-active img { animation: guide-bounce 2.6s ease-in-out infinite; }
+.pose-skills.is-active img { animation: guide-sway 3.4s ease-in-out infinite; }
+.pose-contact.is-active img { animation: guide-bow 3.8s ease-in-out infinite; }
+
+/* Pathimage firnari 3D light ring */
+.guide-halo {
+  position: absolute; left: 4%; right: 4%; top: 20%; aspect-ratio: 1; border-radius: 50%;
+  background: conic-gradient(transparent, rgba(34,211,238,.55), transparent 35%, transparent 50%, rgba(139,92,246,.6), transparent 85%);
+  -webkit-mask: radial-gradient(closest-side, transparent 82%, #000 84%, transparent); mask: radial-gradient(closest-side, transparent 82%, #000 84%, transparent);
+  animation: guide-spin 5s linear infinite;
+}
+.guide-sparks i {
+  position: absolute; bottom: 10px; left: calc(8% + var(--n) * 9%); width: 5px; height: 5px; border-radius: 50%;
+  background: #67e8f9; box-shadow: 0 0 10px #22d3ee; opacity: 0;
+  animation: guide-rise 3.5s linear infinite; animation-delay: calc(var(--n) * -.73s);
+}
+.guide-flash {
+  position: absolute; left: 15%; right: 15%; height: 3px; top: 90%; border-radius: 9px;
+  background: linear-gradient(90deg, transparent, #67e8f9, transparent); box-shadow: 0 0 22px 6px rgba(34,211,238,.6);
+  animation: guide-scan .9s ease-out forwards;
+}
+.guide-card {
+  position: absolute; z-index: 1; padding: 6px 11px; border-radius: 10px; font-size: 12px; color: #e9d5ff; white-space: nowrap;
+  background: rgba(30,20,60,.9); border: 1px solid rgba(34,211,238,.45); box-shadow: 0 8px 24px rgba(139,92,246,.45);
+  animation: guide-pop .5s both, guide-hover 3s ease-in-out infinite;
+}
+.card-0 { left: -6%; top: 16%; }
+.card-1 { right: -2%; top: 27%; animation-delay: .15s, -.8s; }
+.card-2 { left: -10%; top: 58%; animation-delay: .3s, -1.6s; }
+.card-3 { right: 0; top: 70%; animation-delay: .45s, -2.4s; }
+
+.guide-floor {
+  position: absolute; left: 8%; right: 8%; bottom: 2px; height: 44px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(34,211,238,.45), rgba(139,92,246,.18) 65%, transparent);
+  border: 1px solid rgba(34,211,238,.35); animation: guide-pulse 2.8s ease-in-out infinite;
+}
+.guide-say {
+  position: absolute; top: 2%; left: 50%; translate: -50% 0; white-space: nowrap;
+  padding: 9px 15px; border-radius: 16px; font-size: 14px; color: #f1f5f9;
+  background: rgba(20,20,45,.85); border: 1px solid rgba(139,92,246,.5); backdrop-filter: blur(10px);
+  animation: guide-pop .6s .3s cubic-bezier(.34,1.56,.64,1) both;
+}
+/* Content kade dakhavnare arrows */
+.guide-point { position: absolute; left: -34px; top: 46%; display: flex; font-size: 46px; line-height: 1; color: #22d3ee; text-shadow: 0 0 14px #22d3ee; }
+.guide-point span { animation: guide-point 1.2s ease-in-out infinite; }
+.guide-point span:nth-child(1) { animation-delay: .3s; }
+.guide-point span:nth-child(2) { animation-delay: .15s; }
+
+.guide-icon { position: absolute; font-size: 26px; animation: guide-orbit 4s ease-in-out infinite; }
+.icon-0 { left: 0; top: 20%; }
+.icon-1 { right: 0; top: 30%; animation-delay: -1.3s; }
+.icon-2 { left: 2%; top: 68%; animation-delay: -2.6s; }
+
+@keyframes guide-breathe { 0%,100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.008, 1.015) rotate(-.4deg); } }
+@keyframes guide-lean { 0%,100% { transform: rotate(0) translateX(0); } 50% { transform: rotate(-2.5deg) translateX(-10px); } }
+@keyframes guide-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px) scale(1.01); } }
+@keyframes guide-sway { 0%,100% { transform: perspective(700px) rotateY(-9deg); } 50% { transform: perspective(700px) rotateY(9deg); } }
+@keyframes guide-bow { 0%,100% { transform: rotate(0) scale(1); } 50% { transform: rotate(1.6deg) scale(1.025); } }
+@keyframes guide-spin { to { rotate: 360deg; } }
+@keyframes guide-rise { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-420px); opacity: 0; } }
+@keyframes guide-scan { to { top: 8%; opacity: 0; } }
+@keyframes guide-hover { 50% { translate: 0 -12px; } }
+@keyframes guide-pulse { 50% { transform: scale(1.12); opacity: .7; } }
+@keyframes guide-pop { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
+@keyframes guide-point { 0%,100% { opacity: .15; transform: translateX(0); } 50% { opacity: 1; transform: translateX(-10px); } }
+@keyframes guide-orbit { 0%,100% { transform: translateY(0) rotateY(0) scale(1); } 50% { transform: translateY(-16px) rotateY(180deg) scale(1.2); } }
+
+/* Mobile/tablet: content la purna width, photo lahan golat konyat */
+@media (max-width: 1023px) {
+  main > *:not(:first-child) { padding-right: 1.25rem !important; }
+  main > *:last-child { padding-bottom: 96px !important; }
+  .guide {
+    right: 10px; bottom: 10px; width: 62px; height: 62px; border-radius: 50%; overflow: hidden;
+    background: #14142d; border: 2px solid #22d3ee; box-shadow: 0 0 18px rgba(34,211,238,.6);
+    transform: scale(.4); perspective: none;
+  }
+  .guide.is-on { transform: none; }
+  .guide-tilt { transform: none; }
+  .guide-pose { bottom: 0; height: 100%; }
+  .guide-pose img, .guide-pose.is-active img { object-fit: cover; object-position: top center; animation: none; filter: none; }
+  .guide-say, .guide-point, .guide-icon, .guide-card, .guide-flash, .guide-sparks, .guide-halo, .guide-floor { display: none; }
+}
+
+/* Screen chya baher kahihi jau naye */
+html, body, #root { max-width: 100%; overflow-x: hidden; overflow-x: clip; }
+main > * { max-width: 100%; overflow-x: clip; }
+@media (max-width: 767px) {
+  main * { min-width: 0; overflow-wrap: anywhere; }
+  main img, main canvas, main video, main iframe, main svg { max-width: 100%; }
+  main input, main textarea, main select { width: 100%; font-size: 16px !important; } /* 16px mule phone zoom karat nahi */
+  main > *:last-child a, main > *:last-child button { max-width: 100%; }
+}
+
+/* Starting chi chair wali photo thodi khali, mhanje naav disel */
+.hero-only > * { translate: 0 9vh; }
+
+@media (prefers-reduced-motion: reduce) {
+  .guide, .guide-pose { transition: opacity .2s; }
+  .guide * { animation: none !important; }
+  .guide-flash, .guide-sparks { display: none; }
+}
+.scene-projects .guide-icon { display: none; }

@@ -22,11 +22,12 @@ export const portfolio = {
     { title: 'Mobile & Web', items: ['Flutter', 'HTML5', 'CSS3', 'React'] },
     { title: 'Tools & Databases', items: ['Git', 'VS Code', 'SQLite', 'Android Studio'] },
   ],
+  // Optional per project: image: '/shots/name.png' (put the file in /public/shots) to replace the illustration with a real screenshot.
   // category must be one of: 'Flutter Apps' | 'Web' | 'Python / AI'
   // category = filter tab name. New categories automatically get their own filter button.
   projects: [
     {
-      title: 'ChatNova', category: 'Flutter Apps', cover: '💬', accent: 'from-pink-400/30 to-violet-500/30',
+      title: 'ChatNova', art: 'chat', category: 'Flutter Apps', cover: '💬', accent: 'from-pink-400/30 to-violet-500/30',
       summary: 'Instagram-style social chat app with 3D animations.',
       description: 'A colorful, fully animated social chat app. Create your own ID, add friends and share moments, with privacy built in from the start.',
       tech: ['Flutter', 'Dart', 'Firebase'],
@@ -34,7 +35,7 @@ export const portfolio = {
       github: '', demo: '',
     },
     {
-      title: 'Personal App', category: 'Flutter Apps', cover: '🎓', accent: 'from-cyan-400/30 to-emerald-400/30',
+      title: 'Personal App', art: 'notes', category: 'Flutter Apps', cover: '🎓', accent: 'from-cyan-400/30 to-emerald-400/30',
       summary: 'College notes, timetable and expense tracker in one app.',
       description: 'An all-in-one personal app. Keep every college and school file organised on your phone, follow an animated timetable and track where your money goes.',
       tech: ['Flutter', 'Dart', 'SQLite'],
@@ -42,7 +43,7 @@ export const portfolio = {
       github: '', demo: '',
     },
     {
-      title: 'NEXUS', category: 'Android / AI', cover: '🎙️', accent: 'from-violet-500/30 to-cyan-400/30',
+      title: 'NEXUS', art: 'nexus', category: 'Android / AI', cover: '🎙️', accent: 'from-violet-500/30 to-cyan-400/30',
       summary: 'Voice assistant that controls your phone with commands.',
       description: 'An Android assistant that handles your mobile through spoken commands, activated with the wake phrase "Hey NEXUS".',
       tech: ['Kotlin', 'Android'],
@@ -50,7 +51,7 @@ export const portfolio = {
       github: '', demo: '',
     },
     {
-      title: 'My Mix', category: 'Flutter Apps', cover: '🎵', accent: 'from-emerald-400/30 to-cyan-400/30',
+      title: 'My Mix', art: 'mix', category: 'Flutter Apps', cover: '🎵', accent: 'from-emerald-400/30 to-cyan-400/30',
       summary: 'Spotify-style music player app.',
       description: 'A personal music player in the style of Spotify, where you can upload songs and listen with a queue and autoplay.',
       tech: ['Flutter', 'Dart', 'Supabase'],
@@ -58,7 +59,7 @@ export const portfolio = {
       github: '', demo: '',
     },
     {
-      title: 'CampusDrop', category: 'Flutter Apps', cover: '📡', accent: 'from-cyan-400/30 to-violet-500/30',
+      title: 'CampusDrop', art: 'drop', category: 'Flutter Apps', cover: '📡', accent: 'from-cyan-400/30 to-violet-500/30',
       summary: 'Peer-to-peer offline file transfer and chat app.',
       description: 'A mobile app that lets students share files and chat directly with each other without needing internet, built with Flutter and SQLite.',
       tech: ['Flutter', 'Dart', 'SQLite'],
@@ -66,7 +67,7 @@ export const portfolio = {
       github: '', demo: '',
     },
     {
-      title: 'Custom Call Dialer', category: 'Flutter Apps', cover: '📞', accent: 'from-violet-500/30 to-pink-400/30',
+      title: 'Custom Call Dialer', art: 'dialer', category: 'Flutter Apps', cover: '📞', accent: 'from-violet-500/30 to-pink-400/30',
       summary: 'Custom Android dialer with animated Screens, Background Photos.',
       description: 'A custom Android dialer app written in Flutter with a fresh UI and tools for managing many contacts at once.',
       tech: ['Flutter', 'Dart', 'Android'],
@@ -74,7 +75,7 @@ export const portfolio = {
       github: '', demo: '',
     },
     {
-      title: 'Colorful Calculator', category: 'Web', cover: '🧮', accent: 'from-pink-400/30 to-orange-300/30',
+      title: 'Colorful Calculator', art: 'calc', category: 'Web', cover: '🧮', accent: 'from-pink-400/30 to-orange-300/30',
       summary: 'A bright, colorful calculator for the browser.',
       description: 'A web calculator with a colorful, easy-to-use interface.',
       tech: ['HTML5', 'CSS3', 'JavaScript'],
@@ -82,7 +83,7 @@ export const portfolio = {
       github: '', demo: '',
     },
     {
-      title: 'Rock Paper Scissors', category: 'Web', cover: '✊', accent: 'from-cyan-400/30 to-pink-400/30',
+      title: 'Rock Paper Scissors', art: 'rps', category: 'Web', cover: '✊', accent: 'from-cyan-400/30 to-pink-400/30',
       summary: 'Classic Rock Paper Scissors game in the browser.',
       description: 'A simple web game where you play Rock Paper Scissors against the computer.',
       tech: ['HTML5', 'CSS3', 'JavaScript'],

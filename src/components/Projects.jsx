@@ -2,8 +2,20 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { portfolio as d } from '../data/portfolioData'
 import { Icon, Magnetic, Section, TiltCard } from './ui'
+import ProjectArt from './ProjectArt'
 
 const filters = ['All', ...new Set(d.projects.map((p) => p.category))]
+
+// Project cover: your own screenshot (image field in portfolioData.js) or, by default, an animated illustration related to the project.
+function Cover({ p, h }) {
+  return (
+    <div className={`relative ${h} rounded-xl bg-gradient-to-br ${p.accent} overflow-hidden`}>
+      {p.image ? <img src={p.image} alt={p.title} loading="lazy" className="absolute inset-0 w-full h-full object-cover" /> : (
+        <ProjectArt kind={p.art} />
+      )}
+    </div>
+  )
+}
 
 function Modal({ p, onClose }) {
   useEffect(() => {
@@ -21,7 +33,7 @@ function Modal({ p, onClose }) {
         style={{ transformPerspective: 1400, transformOrigin: 'top center' }}
         className="glass !bg-[#0b0d1f]/95 max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 md:p-8 relative">
         <button onClick={onClose} aria-label="Close" data-cursor-hover className="absolute top-4 right-4 hover:text-white transition hover:rotate-90 duration-300"><Icon n="close" /></button>
-        <div className={`h-32 rounded-xl bg-gradient-to-br ${p.accent} grid place-items-center text-5xl mb-6`}>{p.cover}</div>
+        <div className="mb-6"><Cover p={p} h="h-44" /></div>
         <h3 className="font-display text-2xl text-white">{p.title}</h3>
         <p className="mt-3">{p.description}</p>
         <div className="flex flex-wrap gap-2 mt-4">{p.tech.map((t) => <span key={t} className="chip">{t}</span>)}</div>
@@ -55,7 +67,7 @@ export default function Projects() {
           {list.map((p) => (
             <TiltCard key={p.title} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }}
               onClick={() => setSel(p)} className="glass p-5 cursor-pointer hover:border-violet-400/50 transition-colors">
-              <div className={`h-36 rounded-xl bg-gradient-to-br ${p.accent} grid place-items-center text-5xl`}>{p.cover}</div>
+              <Cover p={p} h="h-40" />
               <div className="flex items-center justify-between mt-4">
                 <h3 className="font-display text-lg text-white">{p.title}</h3>
                 {p.template && <span className="text-xs text-slate-500">Template</span>}
